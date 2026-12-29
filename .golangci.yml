@@ -1,22 +1,24 @@
-# golangci-lint configuration. Kept intentionally close to the defaults plus a
-# few high-signal linters so the pipeline stays green without bikeshedding.
+# golangci-lint v2 configuration. Kept intentionally close to the defaults
+# (errcheck, govet, ineffassign, staticcheck, unused) plus a few high-signal
+# extras so the pipeline stays green without bikeshedding.
+version: "2"
+
 run:
   timeout: 5m
 
 linters:
   enable:
-    - gofmt      # formatting
-    - govet      # suspicious constructs
-    - errcheck   # unchecked errors
-    - staticcheck
-    - ineffassign
-    - unused
     - misspell
+  exclusions:
+    presets:
+      - std-error-handling
+    rules:
+      # Test files legitimately ignore some errors (e.g. response bodies), so
+      # relax errcheck there to avoid noise.
+      - path: _test\.go
+        linters:
+          - errcheck
 
-issues:
-  # Test files legitimately ignore some errors (e.g. response bodies), so relax
-  # errcheck there to avoid noise.
-  exclude-rules:
-    - path: _test\.go
-      linters:
-        - errcheck
+formatters:
+  enable:
+    - gofmt
