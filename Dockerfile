@@ -15,7 +15,7 @@ COPY . .
 RUN CGO_ENABLED=0 GOOS=linux go build -o /out/maintenance ./cmd
 
 # --- Runtime stage -------------------------------------------------------
-FROM alpine:3.20
+FROM alpine:3.24
 
 # Non-root user and CA certificates for outbound HTTPS (SendGrid).
 # /data holds the SQLite database file and is owned by the runtime user.
